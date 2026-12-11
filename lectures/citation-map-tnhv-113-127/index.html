@@ -174,11 +174,11 @@ function svg(){
  let s=`<svg viewBox="0 0 ${W} 560" role="img" aria-label="臺南分院113上127 引用 8 件最高法院裁判的關聯圖">`;
  s+=`<rect x="${cx-230}" y="${cy-34}" width="460" height="68" rx="12" fill="var(--ink)"/><text x="${cx}" y="${cy-4}" text-anchor="middle" fill="var(--bg)" font-size="22" font-weight="700">臺南分院113上127</text><text x="${cx}" y="${cy+22}" text-anchor="middle" fill="var(--bg)" font-size="15">爭點：建築法規能不能決定袋地的通常使用</text>`;
  for(const g of groups){
-  s+=`<path d="M${cx} ${cy+34} C ${cx} ${gy-70}, ${g.x} ${gy-80}, ${g.x} ${gy-28}" fill="none" stroke="var(--line)" stroke-width="2.5"/>`;
+  s+=`<path d="M${cx} ${cy+34} C ${cx} ${gy-70}, ${g.x} ${gy-80}, ${g.x} ${gy-28}" fill="none" stroke="var(--mute)" stroke-width="4"/>`;
   const lines=g.t.split('：');
-  s+=`<rect x="${g.x-112}" y="${gy-28}" width="224" height="58" rx="8" fill="var(--bg)" stroke="var(--mute)" stroke-width="1.5"/><text x="${g.x}" y="${gy-6}" text-anchor="middle" fill="var(--mute)" font-size="13">${esc(lines[0])}</text><text x="${g.x}" y="${gy+17}" text-anchor="middle" fill="var(--ink)" font-size="15" font-weight="700">${esc(lines[1])}</text>`;
+  s+=`<rect x="${g.x-112}" y="${gy-28}" width="224" height="58" rx="8" fill="var(--bg)" stroke="var(--mute)" stroke-width="2.5"/><text x="${g.x}" y="${gy-6}" text-anchor="middle" fill="var(--mute)" font-size="13">${esc(lines[0])}</text><text x="${g.x}" y="${gy+17}" text-anchor="middle" fill="var(--ink)" font-size="15" font-weight="700">${esc(lines[1])}</text>`;
   const cs=cases.filter(c=>c.g===g.id);
-  s+=`<path d="M${g.x} ${gy+30} L ${g.x} ${ny0+(cs.length-1)*(nh+gap)}" stroke="var(--line)" stroke-width="2"/>`;
+  s+=`<path d="M${g.x} ${gy+30} L ${g.x} ${ny0+(cs.length-1)*(nh+gap)}" stroke="var(--mute)" stroke-width="4"/>`;
   cs.forEach((c,i)=>{const y=ny0+i*(nh+gap);
    s+=`<g class="node${c.id===cur?' on':''}" data-id="${c.id}" tabindex="0" role="button" aria-label="${esc(c.no+'，'+c.v)}"><rect x="${g.x-100}" y="${y}" width="200" height="${nh}" rx="10" fill="var(--bg)" stroke="${C[c.k]}" stroke-width="3"/><text x="${g.x}" y="${y+25}" text-anchor="middle" fill="var(--ink)" font-size="18" font-weight="700">${esc(c.no)}</text><text x="${g.x}" y="${y+46}" text-anchor="middle" fill="${C[c.k]}" font-size="14" font-weight="700">${esc(c.v)}</text></g>`;});
  }
