@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>臺南分院113上127 引用裁判關聯圖</title>
+<meta name="claude:search" content="一張可點選的判決引用關聯圖：中心是臺灣高等法院臺南分院113年度上字第127號民事判決，周圍是它引用的8件最高法院裁判，依論點分組並以顏色標出核對結果。點任一件，下方並排顯示原判決引用段落與被引裁判原文的截圖，相符處以黃色標記；另有一張原判決理由的總覽截圖，標出引用編號 1 到 5 與紅色底線的字號。類似引註追蹤、判決核對表。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 冷靜、像法院卷宗的核對附件，結論先行，不加裝飾
+   IDEA: 律師在卷宗上用螢光筆對照「引用處」與「原判決」的工作底稿
+   PICTURE: 一張引用關聯圖（原判決→論點→被引裁判），點一下展開兩欄截圖對照
+   COLOUR and TYPE: 白底深墨；綠=最高法院見解相符、橙=只支持一部分、紫=原審見解；螢光黃只用在原文標記；Noto Sans TC
+   LAYOUT: 標題與統計 → 關聯圖 → 對照區（左：臺南分院寫法，右：原判決原文）→ 引用源頭 → 說明 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111418);--ink:light-dark(#151a22,#e8eaef);--mute:light-dark(#5a6070,#a3a9b8);--line:light-dark(#d9dce4,#2c313b);--card:light-dark(#f5f6f9,#1a1e25);
+--g:#15A08F;--o:#E67E22;--p:#7C5CE0;--y:#ffe14d;--r:#E0475A}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(26px,3.4vw,40px);line-height:1.15;margin:0 0 10px;text-wrap:balance}
+h2{font-size:22px;line-height:1.3;margin:0 0 12px}
+.lede{color:var(--mute);margin:0 0 20px;max-width:70ch}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 8px}
+.stat{flex:1 1 180px;border-radius:10px;padding:12px 16px;background:var(--card);border-left:6px solid var(--c)}
+.stat b{font-size:32px;line-height:1;color:var(--c)}.stat span{display:block;font-size:15px;font-weight:500}
+.fig{position:relative;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-top:18px}
+.fig svg{display:block;width:100%;height:auto}
+.node{cursor:pointer}.node rect{transition:transform .15s}.node:hover rect,.node:focus rect{stroke-width:4}
+.node:focus{outline:none}.node.on rect{stroke-width:5;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.chips button{font:inherit;font-size:15px;min-height:44px;padding:6px 12px;border-radius:22px;border:2px solid var(--c);background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--c);color:#fff}
+.chips button:focus-visible,.node:focus-visible rect{outline:3px solid var(--r);outline-offset:2px}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+.detail{border-top:1px solid var(--line)}
+.dh{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 16px;margin-bottom:6px}
+.badge{display:inline-block;padding:2px 12px;border-radius:14px;color:#fff;font-size:14px;font-weight:700;background:var(--c)}
+.facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 24px;margin:12px 0 18px}
+.facts div{background:var(--card);border-radius:8px;padding:10px 14px}.facts h3{font-size:14px;margin:0 0 4px;color:var(--mute);font-weight:500}
+.facts p{margin:0}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+figure{margin:0}figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
+figcaption{font-size:14px;font-weight:500;margin:0 0 6px}figcaption small{display:block;font-weight:400;color:var(--mute)}
+.stack2{display:grid;gap:12px}
+.pair.one{grid-template-columns:minmax(0,1fr)}.pair.one>figure img{max-width:520px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:14px 0 0}
+.key i{display:inline-block;width:28px;height:14px;vertical-align:-2px;margin-right:6px;border-radius:2px}
+.chain{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.chain div{flex:1 1 200px;background:var(--card);border-radius:10px;padding:12px 14px;border-top:5px solid var(--c)}
+.chain .ar{flex:0 0 auto;align-self:center;font-size:24px;color:var(--mute);background:none;padding:0;border:0}
+.chain b{display:block}.chain em{display:block;font-style:normal;font-weight:700;color:var(--c);margin-top:6px}.chain div.on{outline:3px solid var(--c);outline-offset:2px}
+a{color:light-dark(#0b4f8a,#8cbcf0)}
+footer{font-size:13px;color:var(--mute)}
+.ov{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:24px;align-items:start}
+.ov img{max-width:560px}.ov figcaption{margin:6px 0 0}
+.spots{list-style:none;margin:0;padding:0;display:grid;gap:12px;position:sticky;top:12px}
+.spots li{background:var(--card);border-radius:10px;padding:12px 14px;display:grid;grid-template-columns:32px minmax(0,1fr);gap:4px 10px}
+.spots .n{grid-row:span 3;width:28px;height:28px;border-radius:14px;background:var(--r);color:#fff;font-weight:700;display:grid;place-items:center}
+.spots b{font-size:15px}.spots p{margin:0;font-size:14px;color:var(--mute)}
+.spots .bs{display:flex;flex-wrap:wrap;gap:6px}
+.spots button{font:inherit;font-size:14px;min-height:36px;padding:4px 10px;border-radius:18px;border:2px solid var(--c);background:var(--bg);color:var(--ink);cursor:pointer}
+.spots button[aria-pressed=true]{background:var(--c);color:#fff}
+@media(max-width:700px){.ov{grid-template-columns:minmax(0,1fr)}.spots{position:static}.pair,.facts{grid-template-columns:minmax(0,1fr)}.chain .ar{transform:rotate(90deg);margin:0 auto}}
+@media(prefers-reduced-motion:reduce){.node rect{transition:none}}
+</style>
+</head>
+<body>
+<section class="band">
+<h1>臺南分院113上127 引用的 8 件最高法院裁判，逐件打開原文核對</h1>
+<p class="lede">臺灣高等法院臺南分院113年度上字第127號民事判決（115.02.10），在「得心證之理由」裡寫了 8 件「最高法院某號判決（裁定）意旨參照」。點下方任一件，可以看到臺南分院怎麼寫、被引裁判原文怎麼寫，相符處以黃色標記；臺南分院寫的裁判字號以紅色底線標記。</p>
+<div class="stats">
+<div class="stat" style="--c:var(--g)"><b>5</b> 件<span>最高法院自己的見解，相符</span></div>
+<div class="stat" style="--c:var(--o)"><b>2</b> 件<span>只支持一部分</span></div>
+<div class="stat" style="--c:var(--p)"><b>1</b> 件<span>其實是原審見解，最高法院只是維持</span></div>
+</div>
+<div class="fig" id="map" aria-label="引用關聯圖"></div>
+<div class="chips" id="chips" role="group" aria-label="選擇一件裁判"></div>
+<div class="key">
+<span><i style="background:var(--y)"></i>引文（被引用的那段話）</span>
+<span><i style="background:none;border-bottom:3px solid var(--r);height:10px;border-radius:0"></i>臺南分院寫的裁判字號</span>
+<span><i style="background:var(--r);width:18px;height:18px;border-radius:9px;vertical-align:-4px"></i>引用編號</span>
+<span><i style="background:#d9ccff;outline:2px solid var(--p)"></i>原審段落的起訖（原審以……為其心證之所由得）</span>
+<span><i style="background:var(--y);outline:2px solid var(--r)"></i>最高法院自己判斷的標記（本院之判斷、按、經核、末查）</span>
+</div>
+<p class="note">四個論點的分組是 AI 依引用位置整理的，不是判決原本的標題。</p>
+</section>
+
+<section class="band detail" id="where">
+<h2>臺南分院113上127：8 件裁判引在哪裡</h2>
+<p class="lede" style="margin-bottom:14px">8 件裁判集中在「六、得心證之理由」的㈡、㈢，分成 5 處，依序編為引用編號 1 到 5。黃色是被引用的那段話，紅色底線是裁判字號，紅色圓圈是引用編號。點右邊的字號，下方會出現該件的對照。</p>
+<div class="ov"><figure><img src="img/T_all.png" alt="臺南分院113上127 理由㈡㈢截圖，引用編號 1 到 5 以黃色標記引文、紅色底線標記字號"><figcaption><small>司法院裁判書系統（行動版）畫面拼接，理由六、㈡至㈢</small></figcaption></figure>
+<ol class="spots" id="spots"></ol></div>
+</section>
+<section class="band detail" id="detail" aria-live="polite"></section>
+
+<section class="band" id="chain" hidden style="padding-top:0">
+<h2>臺南分院113上127 一起引用的三件（引用編號 2）：「已有通路且能通行汽車」出自哪裡</h2>
+<div class="chain">
+<div data-id="c83" style="--c:var(--g)"><b>最高法院83台上1606（83.06.24）</b>最高法院自己用「按」說：不在解決建築問題；已有通路且能通行汽車，不能以不合建築法規要求通行鄰地。接著批評原審「背於此見解」，廢棄發回。<em>能通行汽車那句的源頭</em></div>
+<div data-id="c105" style="--c:var(--p)"><b>最高法院105台上187（105.01.27）</b>「不在解決建築問題」這套說法出現在原審（臺灣高等法院103上921）的理由裡；最高法院只寫「經核於法並無違誤」。沒有「能通行汽車」那句。<em>原審見解，最高法院維持</em></div>
+<div data-id="c95" style="--c:var(--o)"><b>最高法院95台上2653（95.11.24）</b>最高法院自己用「按」說：如僅為求與公路有最近之聯絡或便利之通行，不得主張通行他人土地。沒有建築法規、能通行汽車等語。<em>只支持前半段</em></div>
+<span class="ar" aria-hidden="true">→</span>
+<div style="--c:var(--ink)"><b>臺南分院113上127（115.02.10）</b>把 105、95、83 三件並列，寫成一整段「意旨參照」。真正逐字出自最高法院自己見解的，是 83台上1606。</div>
+</div>
+<p class="note">「出自哪裡」是依三件原文的先後與內容整理，屬 AI 整理；105台上187 的原審是否直接參考 83台上1606，原文沒有寫明。</p>
+</section>
+
+<footer class="band">資料來源：司法院裁判書系統，2026-12-11 逐件打開全文並截圖，截圖時放大網頁文字以便閱讀（83台上1606 為官方掃描 PDF，以 PyMuPDF 轉圖後標記）。黃色標記與框線為核對時加上，非原裁判所有。</footer>
+
+<script>
+{
+const C={g:'#15A08F',o:'#E67E22',p:'#7C5CE0'};
+const groups=[
+ {id:'a',t:'論點一：通行權不在解決建築問題',x:130},
+ {id:'b',t:'論點二：利益衡量、不為特定建築物',x:380},
+ {id:'c',t:'論點三：建築法規不拘束周圍地',x:630},
+ {id:'d',t:'論點四：確認之訴受聲明拘束',x:870}];
+const cases=[
+ {id:'c83',no:'83台上1606',full:'最高法院83年度台上字第1606號民事判決',date:'83.06.24',res:'原判決廢棄，發回',g:'a',k:'g',v:'相符（最高法院見解）',
+  where:'在。「故鄰地如已有通路且能通行汽車，要不能以該通路與建築法或建築技術之規定不合，而要求通行其鄰地」逐字可對。',
+  who:'最高法院自己的見解：原審理由結束（為其判斷之基礎）後，用「按」開頭，接著說「原審背於此見解」。',
+  tn:'T_group',orig:[['C_83.png','PDF 第 2 頁（掃描檔，黃色為引文、紫色為原審段落結尾與「原審背於此見解」）']],
+  url:'https://judgment.judicial.gov.tw/FJUD/data.aspx?ty=JD&id=TPSV%2c83%2c%e5%8f%b0%e4%b8%8a%2c1606%2c19940624%2c1'},
+ {id:'c105',no:'105台上187',full:'最高法院105年度台上字第187號民事判決',date:'105.01.27',res:'上訴駁回',g:'a',k:'p',v:'其實是原審見解',
+  where:'核心句在（不能僅以建築法或建築技術上之規定為立論之基礎……）。「無適宜之聯絡」的定義、「已有通路且能通行汽車」兩句，用多個片段搜尋，原文沒有找到。',
+  who:'原審（臺灣高等法院103上921）的見解：整段夾在「原審以：」與「為其心證之所由得」之間，最高法院只寫「經核於法並無違誤」。宜寫「最高法院維持原審見解」。',
+  tn:'T_group',orig:[['C_105a.jpg','前段：「原審以：」開頭，引文在原審理由裡'],['C_105b.jpg','後段：原審理由結束，最高法院只說「經核於法並無違誤」']],
+  url:'https://judgment.judicial.gov.tw/FJUD/data.aspx?ty=JD&id=TPSV%2c105%2c%e5%8f%b0%e4%b8%8a%2c187%2c20160127'},
+ {id:'c95',no:'95台上2653',full:'最高法院95年度台上字第2653號民事判決',date:'95.11.24',res:'上訴駁回',g:'a',k:'o',v:'只支持一部分',
+  where:'前半段在：「如僅為求與公路有最近之聯絡或便利之通行，尚不得依該規定主張通行他人之土地」。建築法規、能通行汽車等語，原文沒有找到。',
+  who:'最高法院自己的見解：在「經核於法並無違誤。」之後，用「按」開頭。',
+  tn:'T_group',orig:[['C_95.jpg','紫框：原審理由結束；紅框：經核；黃色：最高法院用「按」補充的見解']],
+  url:'https://judgment.judicial.gov.tw/FJUD/data.aspx?ty=JD&id=TPSV%2c95%2c%e5%8f%b0%e4%b8%8a%2c2653%2c20061124'},
+ {id:'c2488',no:'109台上2488',full:'最高法院109年度台上字第2488號民事判決',date:'109.12.16',res:'原判決廢棄，發回臺南高分院',g:'b',k:'g',v:'相符（最高法院見解）',
+  where:'在，逐字相符：「非在當然使袋地所有人得以最大利益使用土地……始符袋地通行權之本旨」。',
+  who:'最高法院自己的見解：在「四、本院之判斷：」之下。',
+  tn:'T_2488',orig:[['C_2488.jpg','紅框：四、本院之判斷']],
+  url:'https://judgment.judicial.gov.tw/FJUD/data.aspx?ty=JD&id=TPSV%2c109%2c%e5%8f%b0%e4%b8%8a%2c2488%2c20201216%2c1'},
+ {id:'c718',no:'109台上718',full:'最高法院109年度台上字第718號民事判決',date:'110.01.21',res:'上訴駁回',g:'b',k:'g',v:'相符（最高法院見解）',
+  where:'在，逐字相符：「並不在解決建築設計施工編第五章特定建築物之興建規劃或通行問題」。',
+  who:'最高法院自己的見解：原審理由結束後，在「四、按」之下，後面才說原審「經核於法洵無違背」。',
+  tn:'T_718',orig:[['C_718.jpg','紫框：原審理由結束；紅框：四、按／經核於法洵無違背']],
+  url:'https://judgment.judicial.gov.tw/FJUD/data.aspx?ty=JD&id=TPSV%2c109%2c%e5%8f%b0%e4%b8%8a%2c718%2c20210121%2c1'},
+ {id:'c77',no:'111台上77',full:'最高法院111年度台上字第77號民事判決',date:'111.01.19',res:'上訴駁回',g:'c',k:'g',v:'相符（最高法院見解）',
+  where:'在。臺南分院省略了一段括號例示（例如倘依該規定酌定通行之道路面積大於袋地面積……），截圖中未標黃的就是被省略處；意思未改變。',
+  who:'最高法院自己的見解：在「本院之判斷：㈠按」之下。',
+  tn:'T_77',orig:[['C_77.jpg','紅框：本院之判斷；未標黃的括號是臺南分院省略的部分']],
+  url:'https://judgment.judicial.gov.tw/FJUD/data.aspx?ty=JD&id=TPSV%2c111%2c%e5%8f%b0%e4%b8%8a%2c77%2c20220119%2c1'},
+ {id:'c2771',no:'110台上2771',full:'最高法院110年度台上字第2771號民事判決',date:'110.12.14',res:'原判決除假執行部分外廢棄，發回臺中高分院',g:'c',k:'g',v:'相符（最高法院見解）',
+  where:'在，逐字相符（用語為「建築設計施工編」等法規命令），連括號例示也有。同字號另有一件民事裁定，與引文無關。',
+  who:'最高法院自己的見解：在「四、本院廢棄原審判決之理由：㈡」之下（標題在截圖上方，未入鏡）。',
+  tn:'T_77',orig:[['C_2771.jpg','黃色：與臺南分院引文相同的段落']],
+  url:'https://judgment.judicial.gov.tw/FJUD/data.aspx?ty=JD&id=TPSV%2c110%2c%e5%8f%b0%e4%b8%8a%2c2771%2c20211214%2c1'},
+ {id:'c1445',no:'107台上1445',full:'最高法院107年度台上字第1445號民事裁定',date:'108.06.12',res:'上訴駁回（上訴不合法）',g:'d',k:'o',v:'只支持一部分',
+  where:'核心意旨在，文字較短：「即非形成之訴，而係確認之訴，法院應受其聲明所拘束」。臺南分院引的民法第779條第4項立法理由那段，原文沒有找到。',
+  who:'最高法院的附帶說明：程序駁回（上訴不合法）之後，以「末查……附此敘明」寫出。',
+  tn:'T_1445',orig:[['C_1445.jpg','紫框：上訴不合法；紅框：末查、附此敘明']],
+  url:'https://judgment.judicial.gov.tw/FJUD/data.aspx?ty=JD&id=TPSV%2c107%2c%e5%8f%b0%e4%b8%8a%2c1445%2c20190612%2c1'}];
+const TN={T_group:'引用編號 2：105、95、83 三件並列為一段（理由六、㈢）',T_2488:'引用編號 3（理由六、㈢）',T_718:'引用編號 4（理由六、㈢）',T_77:'引用編號 5：111台上77、110台上2771 並列（理由六、㈢）',T_1445:'引用編號 1（理由六、㈡）'};
+const SPOTS=[
+ {n:1,where:'理由㈡',t:'確認之訴受聲明拘束',ids:['c1445']},
+ {n:2,where:'理由㈢',t:'通行權不在解決建築問題；已有通路且能通行汽車',ids:['c105','c95','c83']},
+ {n:3,where:'理由㈢',t:'不是讓袋地所有人得到最大利益，要比較衡量',ids:['c2488']},
+ {n:4,where:'理由㈢',t:'通常使用是一般人車能進出，不在解決特定建築物的問題',ids:['c718']},
+ {n:5,where:'理由㈢',t:'建築技術規則不拘束周圍地所有人',ids:['c77','c2771']}];
+const TNURL='https://judgment.judicial.gov.tw/FJUD/data.aspx?ty=JD&id=TNHV%2C113%2C%E4%B8%8A%2C127%2C20260210%2C1';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cur='c105';
+function svg(){
+ const W=1000,cx=500,cy=60,gy=200,ny0=300,nh=58,gap=14;
+ let s=`<svg viewBox="0 0 ${W} 560" role="img" aria-label="臺南分院113上127 引用 8 件最高法院裁判的關聯圖">`;
+ s+=`<rect x="${cx-230}" y="${cy-34}" width="460" height="68" rx="12" fill="var(--ink)"/><text x="${cx}" y="${cy-4}" text-anchor="middle" fill="var(--bg)" font-size="22" font-weight="700">臺南分院113上127</text><text x="${cx}" y="${cy+22}" text-anchor="middle" fill="var(--bg)" font-size="15">爭點：建築法規能不能決定袋地的通常使用</text>`;
+ for(const g of groups){
+  s+=`<path d="M${cx} ${cy+34} C ${cx} ${gy-70}, ${g.x} ${gy-80}, ${g.x} ${gy-28}" fill="none" stroke="var(--line)" stroke-width="2.5"/>`;
+  const lines=g.t.split('：');
+  s+=`<rect x="${g.x-112}" y="${gy-28}" width="224" height="58" rx="8" fill="var(--bg)" stroke="var(--mute)" stroke-width="1.5"/><text x="${g.x}" y="${gy-6}" text-anchor="middle" fill="var(--mute)" font-size="13">${esc(lines[0])}</text><text x="${g.x}" y="${gy+17}" text-anchor="middle" fill="var(--ink)" font-size="15" font-weight="700">${esc(lines[1])}</text>`;
+  const cs=cases.filter(c=>c.g===g.id);
+  s+=`<path d="M${g.x} ${gy+30} L ${g.x} ${ny0+(cs.length-1)*(nh+gap)}" stroke="var(--line)" stroke-width="2"/>`;
+  cs.forEach((c,i)=>{const y=ny0+i*(nh+gap);
+   s+=`<g class="node${c.id===cur?' on':''}" data-id="${c.id}" tabindex="0" role="button" aria-label="${esc(c.no+'，'+c.v)}"><rect x="${g.x-100}" y="${y}" width="200" height="${nh}" rx="10" fill="var(--bg)" stroke="${C[c.k]}" stroke-width="3"/><text x="${g.x}" y="${y+25}" text-anchor="middle" fill="var(--ink)" font-size="18" font-weight="700">${esc(c.no)}</text><text x="${g.x}" y="${y+46}" text-anchor="middle" fill="${C[c.k]}" font-size="14" font-weight="700">${esc(c.v)}</text></g>`;});
+ }
+ return s+'</svg>';
+}
+function render(){
+ const m=document.getElementById('map');m.innerHTML=svg();
+ m.querySelectorAll('.node').forEach(n=>{n.addEventListener('click',()=>pick(n.dataset.id));n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(n.dataset.id)}})});
+ document.getElementById('chips').innerHTML=cases.map(c=>`<button type="button" style="--c:${C[c.k]}" data-id="${c.id}" aria-pressed="${c.id===cur}">${esc(c.no)}</button>`).join('');
+ document.querySelectorAll('#chips button').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.id)));
+ document.getElementById('spots').innerHTML=SPOTS.map(sp=>`<li><span class="n">${sp.n}</span><b>${esc(sp.where+'：'+sp.t)}</b><div class="bs">${sp.ids.map(id=>{const k=cases.find(x=>x.id===id);return `<button type="button" style="--c:${C[k.k]}" data-id="${id}" aria-pressed="${id===cur}">${esc(k.no)}</button>`}).join('')}</div></li>`).join('');
+ document.querySelectorAll('#spots button').forEach(b=>b.addEventListener('click',()=>{pick(b.dataset.id);document.getElementById('detail').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}));
+ const c=cases.find(x=>x.id===cur);
+ const ch=document.getElementById('chain');ch.hidden=!['c83','c105','c95'].includes(cur);ch.querySelectorAll('[data-id]').forEach(d=>d.classList.toggle('on',d.dataset.id===cur));
+ document.getElementById('detail').innerHTML=`<div class="dh"><h2 style="margin:0">${esc(c.full)}</h2><span class="badge" style="--c:${C[c.k]}">${esc(c.v)}</span></div>
+ <p class="note" style="margin:0">裁判日期 ${esc(c.date)}　主文：${esc(c.res)}　<a href="${esc(c.url)}">在司法院網站打開原文</a></p>
+ <div class="facts"><div><h3>引用的那段話在不在</h3><p>${esc(c.where)}</p></div><div><h3>是誰說的</h3><p>${esc(c.who)}</p></div></div>
+ <div class="pair${c.id==='c83'?' one':''}"><figure><figcaption>臺南分院113上127怎麼寫<small>${esc(TN[c.tn])}　<a href="${TNURL}">原文</a></small></figcaption><img src="img/${esc(c.tn)}.jpg" alt="臺南分院113上127 判決引用段落截圖，引文以黃色標記，字號以紅色底線標記"></figure>
+ <div class="stack2">${c.orig.map(o=>`<figure><figcaption>${c.full.endsWith('裁定')?'原裁定原文':'原判決原文'}<small>${esc(o[1])}</small></figcaption><img src="img/${esc(o[0])}" alt="${esc(c.no+' 原文截圖：'+o[1])}"></figure>`).join('')}</div></div>`;
+}
+function pick(id){cur=id;try{history.replaceState(null,'','#'+id)}catch(e){}render();}
+const h=location.hash.slice(1);if(cases.some(c=>c.id===h))cur=h;
+render();
+}
+</script>
+</body>
+</html>
